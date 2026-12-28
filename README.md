@@ -1,99 +1,57 @@
-# 👨‍💻 Rafael Rangel
+# Hi, I'm Rafael 👋
 
-**`Desenvolvedor`**
+**Full stack developer from Salvador, Brazil. I build products end to end, from database to deployment.**
 
-Me chamo Rafael Silva Rangel de Almeida, tenho 19 anos e sou natural da Bahia. Atualmente estou cursando Ciência da Computação na UNIFACS. Sempre me interessei por tecnologia e nada melhor do que trabalhar com o que gosta.
+I'm one of two developers building internal products at Singular Pharma: a CRM, an event platform and data pipelines. I'm also studying Computer Science at UNIFACS.
 
----
+[Portfolio](https://portifolio.rafaelrangelalmeida.com) · [LinkedIn](https://www.linkedin.com/in/rafael-rangel1)
 
-### 🤖 Linguagens e Tecnologias
+## Things I've built
 
+### [ENEM Simples](https://github.com/Rafael19722/enem-project) · [live](https://enem.rafaelrangelalmeida.com)
 
-<img 
-    align="left" 
-    alt="HTML"
-    title="HTML" 
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="CSS" 
-    title="CSS"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="JavaScript" 
-    title="JavaScript"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="TypeScript"
-    title="TypeScript" 
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="React"
-    title="React" 
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" 
-/>
+Custom practice tests from 15 years of Brazil's national university entrance exam. No sign-up, no ads.
 
-<img 
-    align="left" 
-    alt="PHP" 
-    title="PHP"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" 
-/>
+**The hard part:** the source API allows 10 requests every 10 seconds and mislabels the subject of 149 of its 2,749 questions. I mirror the data in PostgreSQL and work out the real subject from each question's position in the exam.
 
-<img 
-    align="left" 
-    alt="Git" 
-    title="Git"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="Python" 
-    title="Python"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" 
-/>
-<img 
-    align="left" 
-    alt="Python" 
-    title="Python"
-    width="30px" 
-    style="padding-right: 10px;" 
-    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" 
-/>
-<br/>
-<br/>
+`React` `NestJS` `Prisma` `PostgreSQL` `Docker` `Caddy`
 
-### 📊 Estatísticas
+### Alerta Cidadão · [api](https://github.com/copa-origem/alerta-cidadao-api) · [web](https://github.com/copa-origem/alerta-cidadao-web) · [live](https://alerta-cidadao.rafaelrangelalmeida.com)
 
+A collaborative map where residents report urban problems and confirm or dispute each other's reports.
 
-<img 
-      align="left" 
-      alt="GitHub Stats" 
-      height="200" 
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=rafael19722&theme=tokyonight&layout=compact&custom_title=Tecnologias&langs_count=9" 
-  />
+**The hard part:** generating PDF reports without making anyone wait. The API queues the job and replies right away, and the user gets the link once it's ready.
 
-</p>
+```mermaid
+flowchart LR
+    U([User]) -->|requests report| A[NestJS API]
+    A -->|queues job| Q[[RabbitMQ]]
+    Q --> W[Worker]
+    W -->|reads data| D[(PostgreSQL)]
+    W -->|PDF ready| S[WebSocket]
+    S -->|download link| U
+```
+
+`NestJS` `Next.js` `PostgreSQL` `RabbitMQ` `Redis` `Docker`
+
+### [mini-erp](https://github.com/Rafael19722/mini-erp) · in progress
+
+A deliberately small orders and inventory domain, built to study concurrency with DDD, CQRS and events. Design decisions are documented as ADRs in the repo.
+
+`TypeScript` `NestJS` `PostgreSQL` `Kysely` `Vitest`
+
+### [Latin transpiler](https://github.com/A3-Transpilador/transpilador-latim) · team project
+
+A programming language written in Latin that compiles to Python, with an LALR grammar, semantic analysis and code generation.
+
+`Python` `Lark`
+
+## What I work with
+
+| | |
+|---|---|
+| **Languages** | TypeScript, Python, Go |
+| **Backend** | NestJS, RabbitMQ, Prisma |
+| **Frontend** | React, Next.js |
+| **Data** | PostgreSQL, Redis, Airflow |
+| **Infrastructure** | Docker, Linux, Nginx, Caddy, GitHub Actions, Azure |
